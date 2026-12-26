@@ -342,6 +342,24 @@ html.publish('header', MyComponent, { isCustomElement: true })
 
 
 
+### Exported dependencies
+
+The library re-exports [`ask-for-promise`](https://github.com/PeterNaydenov/ask-for-promise), so you can use the same copy without installing it separately:
+
+```js
+// ESM
+import VisualController, { askForPromise } from '@peter.naydenov/visual-controller-for-vue3'
+
+// CommonJS
+const VisualController = require('@peter.naydenov/visual-controller-for-vue3')
+const { askForPromise } = VisualController
+
+// UMD
+const { askForPromise } = window.VisualController
+```
+
+
+
 ### Type declarations
 
 The package ships TypeScript declarations. They are generated from the JSDoc in `src/main.js`, so the docs and the types cannot drift apart.
@@ -363,7 +381,7 @@ Two details are worth knowing if you touch this pipeline:
 - **The package is dual-mode** (ESM + CommonJS), so the `exports` map in `package.json` points each condition at its own declaration file. Without the `types` conditions, TypeScript ignores the top-level `"types"` field and consumers get `TS2307: Cannot find module`.
 - **`src/index.ts` exists because of `new`.** The README, the demo and the tests all use `new VisualController({ ... })`, but TypeScript's declaration emit for a JSDoc function is always `declare function X(...)` — a call signature with no construct signature — and a JSDoc type literal cannot express `new (...)` either. Left alone, `new VisualController()` fails with `TS7009: 'new' expression, whose target lacks a construct signature`. So `src/index.ts` declares the default export with *both* a call signature and a construct signature. Both forms work at runtime too — `VisualController` returns the instance object, and a constructor returning an object hands that object back.
 
-> **CommonJS note.** This package's CommonJS build exports the controller directly (`module.exports = VisualController`), so the CommonJS declaration uses `export =`. TypeScript's `export =` cannot carry other exports — so the named types (`SetCallback`, `SetupUpdates`, `VisualControllerInstance`) are importable from the ESM entry only. The default export, and with it the whole instance type, works in both.
+> **CommonJS note.** This package's CommonJS build exports the controller directly (`module.exports = VisualController`), so the CommonJS declaration uses `export =`. TypeScript's `export =` cannot carry other exports — so the named types (`SetCallback`, `SetupUpdates`, `VisualControllerInstance`) are importable from the ESM entry only. The default export, and with it the whole instance type, works in both. `askForPromise` is typed in both too: as a named export in ESM, and as a property of the controller in CommonJS.
 
 `SetupUpdates` is typed as `Record<string, any>`, so `html.getApp('header').changeMessage('...')` type-checks without a cast — the component decides which methods it exposes.
 
@@ -373,7 +391,7 @@ Setup and common commands:
 
 ```bash
 npm install
-npm test         # run the test suite (29 tests)
+npm test         # run the test suite (32 tests)
 npm run cover    # coverage report
 npm run types    # regenerate dist/main.d.ts from JSDoc
 npm run build    # build + regenerate types
@@ -385,8 +403,10 @@ Source layout:
 | Path | Purpose |
 | --- | --- |
 | `src/main.js` | The controller. ~300 lines including JSDoc. |
+| `src/legacy.js` | Entry for the CommonJS and UMD builds. Attaches the exported dependencies to the controller. |
 | `src/dim.js` | Slim inlined subset of the dim marker model. ~120 lines. |
 | `test/01_general.test.js` | Test suite. |
+| `test/02_dist.test.js` | Checks the exports of the built bundles in `dist/`. |
 | `test/fixtures/` | Vue components used by tests. |
 | `demo/` | Runnable demo (header.vue, sidebar.vue, main.js). |
 | `index.html` | Entry point for `npm run dev`. |
