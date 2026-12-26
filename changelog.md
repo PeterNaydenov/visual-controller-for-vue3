@@ -1,6 +1,18 @@
 ## Release History
 
 
+### 3.1.0 (2026-12-26)
+- [x] New: `askForPromise` is exported next to the controller — `import VisualController, { askForPromise } from '@peter.naydenov/visual-controller-for-vue3'`. In the CommonJS and UMD builds it is a property of the controller function, so `new (require('...'))()` and the `VisualController` global work as before;
+- [x] New tests check the public shape of the built bundles;
+- [x] Dependency update. Ask-for-promise - v.3.2.2;
+- [x] Dev dependencies update. Typescript - v.7.1.2;
+- [x] Dev dependencies update. Vue - v.3.5.48;
+- [x] Dev dependencies update. Vite - v.8.4.6;
+- [x] Dev dependencies update. Vitest and @vitest/coverage-v8 - v.5.1.2;
+- [x] Dev dependencies update. Jsdom - v.31.3.0;
+- [x] Dev dependencies update. @vitejs/plugin-vue - v.6.1.2;
+
+
 
 ### 3.0.2 (2026-10-28)
 - [x] **Fix: TypeScript consumers could not resolve the package types at all.** `package.json#exports` had no `types` condition, so TypeScript ignored the top-level `"types"` field and every consumer using `moduleResolution: node16`, `nodenext` or `bundler` got `TS2307: Cannot find module '@peter.naydenov/visual-controller-for-vue3'`. The `exports` map now points each condition at its own declaration file — `dist/index.d.ts` for `import`, `dist/index.d.cts` for `require`.
