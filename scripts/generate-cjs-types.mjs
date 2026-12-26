@@ -28,15 +28,22 @@
  *  Copying the generated files (instead of hand-writing a second set) keeps
  *  the two declarations from ever drifting apart.
  */
-import { copyFile, readFile, writeFile } from 'node:fs/promises'
+import { readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join ( dirname ( fileURLToPath ( import.meta.url ) ), '..' )
 const dist = join ( root, 'dist' )
 
-// The instance types — same content, CommonJS extension.
-await copyFile ( join ( dist, 'main.d.ts' ), join ( dist, 'main.d.cts' ) )
+// The instance types — same content, CommonJS extension. `ask-for-promise` is
+// declared with `export =` for CommonJS, so it has to be imported with
+// `import x = require()` to work without `esModuleInterop`.
+const mainEsm = await readFile ( join ( dist, 'main.d.ts' ), 'utf8' )
+const mainCjs = mainEsm.replace (
+    /import askForPromise from (['"]ask-for-promise['"])/,
+    'import askForPromise = require($1)'
+)
+await writeFile ( join ( dist, 'main.d.cts' ), mainCjs )
 
 // How does the CommonJS build expose the controller?
 const pkg = JSON.parse ( await readFile ( join ( root, 'package.json' ), 'utf8' ) )
@@ -64,12 +71,15 @@ if ( setsExportsDefault ) {
     // `module.exports = fn` — the module *is* the controller.
     // `export =` is the only accurate way to describe that, and it cannot be
     // combined with other exports, so the named types are reachable through
-    // the instance type alone.
-    const indexCjs = `import type { VisualControllerInstance } from './main.d.cts'
+    // the instance type alone, and the re-exported dependencies are properties
+    // of the controller (see `src/legacy.js`).
+    const indexCjs = `import askForPromise = require('ask-for-promise')
+import type { VisualControllerInstance } from './main.d.cts'
 
 interface VisualControllerFactory {
     (dependencies?: any): VisualControllerInstance
     new (dependencies?: any): VisualControllerInstance
+    askForPromise: typeof askForPromise
 }
 
 declare const VisualController: VisualControllerFactory
