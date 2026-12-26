@@ -1,3 +1,14 @@
+/**
+ *  Visual Controller for Vue 3 — v3.0.0
+ *  A thin lifecycle bridge between the inlined dim subset (see `./dim.js`)
+ *  and Vue 3. Define regions with invisible markers via `set`, then mount
+ *  Vue apps into those regions via `publish`. `destroy` empties a region
+ *  without removing the markers, so the same alias can host a different
+ *  app later.
+ *
+ *  @packageDocumentation
+ */
+import askForPromise from 'ask-for-promise';
 export type SetCallback = (markers: {
     start: Text;
     end: Text;
@@ -42,4 +53,5 @@ export type VisualControllerInstance = {
  *  @returns {VisualControllerInstance} Controller instance
  */
 declare function VisualController(dependencies?: any): VisualControllerInstance;
+export { askForPromise };
 export default VisualController;
