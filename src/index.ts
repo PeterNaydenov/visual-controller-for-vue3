@@ -40,4 +40,5 @@ interface VisualControllerFactory {
 declare const VisualController: VisualControllerFactory
 
 export default VisualController
+export { askForPromise } from './main.js'
 export type { SetCallback, SetupUpdates, VisualControllerInstance }
