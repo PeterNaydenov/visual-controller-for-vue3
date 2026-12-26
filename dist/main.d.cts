@@ -8,7 +8,7 @@
  *
  *  @packageDocumentation
  */
-import askForPromise from 'ask-for-promise';
+import askForPromise = require('ask-for-promise');
 export type SetCallback = (markers: {
     start: Text;
     end: Text;
