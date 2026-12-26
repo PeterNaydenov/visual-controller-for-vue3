@@ -42,7 +42,7 @@
     "ask-for-promise": "^3.2.1"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^6.0.10",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.3.0",
     "typescript": "^7.1.2",
