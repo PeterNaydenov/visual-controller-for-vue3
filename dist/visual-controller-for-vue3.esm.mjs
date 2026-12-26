@@ -128,4 +128,4 @@ function r(r = {}) {
 		}
 	};
 }
-export { r as default };
+export { e as askForPromise, r as default };
