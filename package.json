@@ -1,7 +1,7 @@
 {
   "name": "@peter.naydenov/visual-controller-for-vue3",
   "description": "Use it when single javascript application should control multiple vue3 apps.",
-  "version": "3.0.2",
+  "version": "3.1.0",
   "license": "MIT",
   "author": "Peter Naydenov",
   "main": "./src/main.js",
@@ -25,7 +25,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && npm run types",
+    "build": "vite build && vite build --mode legacy && npm run types",
     "preview": "vite preview",
     "test": "vitest run",
     "cover": "vitest run --coverage",
