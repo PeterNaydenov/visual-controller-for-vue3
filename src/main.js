@@ -304,5 +304,5 @@ function VisualController ( dependencies = {} ) {
 } // visualController
 
 
-
+export { askForPromise }
 export default VisualController
